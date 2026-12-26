@@ -1,0 +1,218 @@
+{
+  "name": "classification",
+  "at": "2026-12-25T07:54:11+00:00",
+  "params": {
+    "embedding": "bge-small-en-v1.5-384",
+    "train_rows": 160,
+    "test_documents": 34,
+    "dataset_version": "3fec9c63bbd8"
+  },
+  "metrics": {
+    "tfidf_logreg": {
+      "cv_accuracy": 0.394,
+      "cv_macro_f1": 0.395,
+      "test_accuracy": 0.794,
+      "test_macro_f1": 0.804
+    },
+    "embedding_logreg": {
+      "cv_accuracy": 0.912,
+      "cv_macro_f1": 0.911,
+      "test_accuracy": 0.853,
+      "test_macro_f1": 0.844
+    },
+    "embedding_mlp": {
+      "cv_accuracy": 0.887,
+      "cv_macro_f1": 0.887,
+      "test_accuracy": 0.853,
+      "test_macro_f1": 0.844
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132",
+    "cpu_threads": 2,
+    "gpu": null
+  },
+  "labels": [
+    "AI & ML",
+    "Business",
+    "Career",
+    "Cybersecurity",
+    "Finance",
+    "Meetings",
+    "Personal",
+    "Programming"
+  ],
+  "confusion_matrix": [
+    [
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+    ]
+  ],
+  "report": {
+    "AI & ML": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 5.0
+    },
+    "Business": {
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "f1-score": 0.8333333333333334,
+      "support": 5.0
+    },
+    "Career": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "Cybersecurity": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "Finance": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "Meetings": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "Personal": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1-score": 0.8571428571428571,
+      "support": 4.0
+    },
+    "Programming": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1-score": 0.8571428571428571,
+      "support": 6.0
+    },
+    "accuracy": 0.8529411764705882,
+    "macro avg": {
+      "precision": 0.9017857142857143,
+      "recall": 0.8229166666666666,
+      "f1-score": 0.8443452380952381,
+      "support": 34.0
+    },
+    "weighted avg": {
+      "precision": 0.884453781512605,
+      "recall": 0.8529411764705882,
+      "f1-score": 0.8519607843137256,
+      "support": 34.0
+    }
+  },
+  "errors": [
+    {
+      "title": "Web application vulnerabilities summary",
+      "expected": "Cybersecurity",
+      "predicted": "Programming"
+    },
+    {
+      "title": "AWS cost review for September",
+      "expected": "Finance",
+      "predicted": "Business"
+    },
+    {
+      "title": "Client call with Meridian Foods",
+      "expected": "Meetings",
+      "predicted": "Business"
+    },
+    {
+      "title": "Learning system with spaced repetition",
+      "expected": "Personal",
+      "predicted": "Career"
+    },
+    {
+      "title": "Aarav Mehta CV",
+      "expected": "Career",
+      "predicted": "Programming"
+    }
+  ]
+}

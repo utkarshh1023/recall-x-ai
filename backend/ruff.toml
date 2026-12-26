@@ -1,0 +1,10 @@
+line-length = 130
+target-version = "py312"
+[lint]
+select = ["E", "F", "I", "B", "UP", "S", "C4", "SIM"]
+ignore = ["SIM905", "S101", "S311", "B008", "SIM108", "E501", "S110", "S324"]
+[lint.per-file-ignores]
+"tests/*" = ["S"]
+"migrations/*" = ["F401", "E501", "I"]
+"app/models/tables.py" = ["I"]
+"app/rag/retrieval.py" = ["S608"]

@@ -1,0 +1,34 @@
+fastapi
+uvicorn[standard]
+python-multipart
+sqlalchemy
+alembic
+psycopg[binary]
+pydantic
+pydantic-settings
+email-validator
+qdrant-client
+redis
+pyjwt
+bcrypt
+httpx
+# parsing
+pypdf
+pypdfium2
+python-docx
+pillow
+rapidocr-onnxruntime
+trafilatura
+# audio
+av
+sherpa-onnx
+# ML
+torch
+transformers
+sentence-transformers
+spacy
+scikit-learn>=1.10
+joblib
+langdetect
+numpy
+en-core-web-sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

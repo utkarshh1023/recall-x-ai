@@ -1,0 +1,8 @@
+# docker compose -f docker-compose.yml -f docker-compose.gpu.yml up -d --build   (needs NVIDIA drivers and WSL2 or Linux)
+x-gpu: &gpu
+  build: { args: { TORCH: gpu } }
+  deploy: { resources: { reservations: { devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }] } } }
+services:
+  migrate: { build: { args: { TORCH: gpu } } }
+  api: *gpu
+  worker: *gpu

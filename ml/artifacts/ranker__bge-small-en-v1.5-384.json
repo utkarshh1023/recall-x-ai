@@ -1,0 +1,28 @@
+{
+  "features": [
+    "dense",
+    "keyword",
+    "fused",
+    "rerank"
+  ],
+  "weights": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "learned": false,
+  "gate_features": [
+    "top_rerank",
+    "top_dense",
+    "dense_margin",
+    "pool"
+  ],
+  "gate_weights": [
+    2.0674,
+    1.2097,
+    -0.2438,
+    0.9275
+  ],
+  "gate_bias": -2.6694
+}

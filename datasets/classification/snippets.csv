@@ -1,0 +1,161 @@
+text,label
+Refactored the payment module into smaller functions and added type hints.,Programming
+Use a connection pool instead of opening a new database connection per request.,Programming
+The REST endpoint returns 404 when the record is missing and 409 on a conflict.,Programming
+"Git rebase keeps the history linear, but never rebase a shared branch.",Programming
+"Java streams are readable, though a plain loop is easier to debug.",Programming
+Added pagination to the product list API with limit and offset parameters.,Programming
+TypeScript generics let one function work for many shapes without losing type safety.,Programming
+The build fails because the Node version in CI is older than the local one.,Programming
+"Write a failing unit test first, then the smallest code that makes it pass.",Programming
+Kubernetes restarts the pod when the liveness probe fails three times.,Programming
+CSS grid handles two-dimensional layouts and flexbox handles one direction.,Programming
+Dependency injection makes a class easier to test because collaborators can be replaced.,Programming
+A hash map gives constant time lookup but loses the insertion order in some languages.,Programming
+Terraform keeps the infrastructure in version control and shows a plan before applying.,Programming
+The null pointer exception came from an optional field that was never set.,Programming
+Redis caches the product page for five minutes and cuts the database load.,Programming
+GraphQL lets the client ask for exactly the fields it needs.,Programming
+Use environment variables for configuration so that the same image runs everywhere.,Programming
+The mutex protects the shared counter from a race condition between threads.,Programming
+Migrated the monolith's user table to a new schema without downtime.,Programming
+The convolutional network reached 91 percent validation accuracy after augmentation.,AI & ML
+Gradient clipping stopped the loss from exploding in the recurrent model.,AI & ML
+Word embeddings place similar words close together in vector space.,AI & ML
+Random forests average many decision trees to reduce variance.,AI & ML
+We fine-tuned a small language model on support tickets and measured BLEU.,AI & ML
+"Batch size and learning rate interact, so tune them together.",AI & ML
+Principal component analysis reduced 300 features to 40.,AI & ML
+The confusion matrix shows that the classifier mixes up two similar classes.,AI & ML
+Reinforcement learning agents balance exploration against exploitation.,AI & ML
+Label noise in the training set limits how good the model can become.,AI & ML
+Diffusion models generate images by removing noise step by step.,AI & ML
+"Track every experiment with its dataset version, parameters and metrics.",AI & ML
+K-means needs the number of clusters in advance and assumes round groups.,AI & ML
+Prompt engineering with a few examples improved the extraction quality.,AI & ML
+Quantizing the network to int8 halved the inference latency.,AI & ML
+A larger context window does not replace good retrieval for a chatbot.,AI & ML
+Feature scaling matters for support vector machines but not for tree models.,AI & ML
+The recommender uses matrix factorisation on user ratings.,AI & ML
+Knowledge distillation trains a small student from a large teacher model.,AI & ML
+Early stopping picked epoch 12 because the validation score stopped improving.,AI & ML
+Rotate the leaked API key and check the access logs for misuse.,Cybersecurity
+The penetration test found an open port with default credentials.,Cybersecurity
+Store passwords with a slow salted hash such as bcrypt or Argon2.,Cybersecurity
+A man-in-the-middle attack fails when certificates are validated properly.,Cybersecurity
+Enable two-factor authentication for every administrator account.,Cybersecurity
+"The firewall rule allowed traffic from any address, which auditors flagged.",Cybersecurity
+Malware arrived through a macro in an attached spreadsheet.,Cybersecurity
+Security patches for the VPN gateway must be installed within 48 hours.,Cybersecurity
+Threat modelling asks what can go wrong before the attacker does.,Cybersecurity
+Encrypt laptops so that a stolen device does not become a data breach.,Cybersecurity
+The intrusion detection system raised an alert for repeated failed logins.,Cybersecurity
+Social engineering calls pretended to come from the help desk.,Cybersecurity
+Least privilege limits the damage when an account is compromised.,Cybersecurity
+A denial-of-service attack flooded the login page with requests.,Cybersecurity
+"Session cookies need the Secure, HttpOnly and SameSite attributes.",Cybersecurity
+The vulnerability has a CVSS score of 9.8 and a public exploit.,Cybersecurity
+Network traffic analysis in Wireshark revealed an unknown beacon.,Cybersecurity
+Keep an incident response plan and rehearse it twice a year.,Cybersecurity
+Digital forensics starts with a verified copy of the disk.,Cybersecurity
+Check third-party packages for known vulnerabilities in every build.,Cybersecurity
+Our target customer is a small retailer with fewer than ten staff.,Business
+Monthly recurring revenue grew by eight percent after the referral programme.,Business
+"The competitor lowered prices, but its onboarding still takes two weeks.",Business
+"Customer interviews show that owners want faster settlement, not more features.",Business
+"The marketing campaign brought 1,200 sign-ups at a cost of 40 rupees each.",Business
+"A SWOT analysis lists strengths, weaknesses, opportunities and threats.",Business
+We should test the subscription price with two versions of the landing page.,Business
+The supplier contract renews in June and allows a volume discount.,Business
+Gross margin improved because shipping costs fell.,Business
+The startup plans to expand into a second city after breaking even.,Business
+Partnerships with distributors shorten the sales cycle.,Business
+The brand promise is simple: groceries at the door in one hour.,Business
+Retention matters more than acquisition once the first cohort is large enough.,Business
+The business model combines a commission with a monthly fee.,Business
+Investors asked about the total addressable market and the burn rate.,Business
+The franchise model trades control for speed of growth.,Business
+Our net promoter score rose from 31 to 46 this quarter.,Business
+The product roadmap for the next two quarters focuses on wholesale buyers.,Business
+An online store needs clear return rules to win trust.,Business
+Sales leads from the trade fair convert twice as well as cold calls.,Business
+Update the LinkedIn headline to match the role you are applying for.,Career
+The recruiter asked about notice period and expected salary.,Career
+"Prepare three stories that show teamwork, conflict and ownership.",Career
+A portfolio with two finished projects beats ten unfinished ones.,Career
+Send a short thank-you note within a day of the interview.,Career
+Apply to twenty companies a week and track every application.,Career
+Mock interviews with a friend reduced my nervousness.,Career
+Ask your manager for written goals before the performance review.,Career
+The internship can turn into a full-time offer after six months.,Career
+Networking with alumni led to two referrals.,Career
+Tailor the cover letter to the company instead of repeating the resume.,Career
+Practise coding questions daily and review the ones you failed.,Career
+A mentor helped me choose between a product company and a service company.,Career
+The appraisal cycle starts in April and promotions follow in July.,Career
+Certifications help freshers get past the first screening.,Career
+List measurable achievements instead of job duties.,Career
+Read the job description closely and highlight the required skills.,Career
+Switching jobs every year may worry some hiring managers.,Career
+Learn to explain your final-year project in two minutes.,Career
+Prepare questions for the interviewer about the team and growth.,Career
+Move ten percent of the salary into a savings account on payday.,Finance
+The home loan interest rate is 8.4 percent for twenty years.,Finance
+Compare term insurance quotes before buying a policy.,Finance
+"Receipts for the office chair and monitor total 14,200 rupees.",Finance
+Dividends were reinvested instead of being withdrawn.,Finance
+A credit score above 750 makes loans cheaper.,Finance
+The electricity invoice for July is due on the tenth.,Finance
+"Diversify between equity, debt and gold to lower the risk.",Finance
+Track daily expenses in a spreadsheet for one month.,Finance
+The mutual fund charges an exit load within the first year.,Finance
+File the income tax return before the end of July.,Finance
+Paying only the minimum on a credit card is expensive.,Finance
+The fixed deposit matures in March and earns seven percent.,Finance
+Inflation slowly eats money that sits in a current account.,Finance
+Rebalance the portfolio once a year to the original allocation.,Finance
+Set aside money for the annual car insurance premium.,Finance
+"The travel reimbursement of 3,850 rupees has been approved.",Finance
+Prepaying the loan saves interest but lowers liquidity.,Finance
+Stock prices fell after the central bank raised rates.,Finance
+Groceries and rent took 62 percent of this month's income.,Finance
+"Attendees: Meera, Arjun and Tom. Agenda: release date and open bugs.",Meetings
+Action item: Arjun will share the test report by Thursday.,Meetings
+The team decided to postpone the migration to next month.,Meetings
+Minutes of the weekly sync held on Monday at eleven.,Meetings
+Meera asked for more time to finish the design review.,Meetings
+We agreed to meet again next Wednesday to close the open points.,Meetings
+The client requested a demo of the reporting screen on Friday.,Meetings
+Stand-up notes: Tom is blocked by the missing API credentials.,Meetings
+Decision: use the existing vendor for another quarter.,Meetings
+Follow-up from the call: send the revised timeline to the customer.,Meetings
+"The kickoff covered scope, roles and the communication plan.",Meetings
+Arjun raised a concern about the delivery date.,Meetings
+"Retrospective: what went well, what did not, what we will change.",Meetings
+The board meeting approved the hiring plan for two engineers.,Meetings
+"Speaker 1: Can everyone see my screen? Speaker 2: Yes, go ahead.",Meetings
+Open questions were assigned to owners with due dates.,Meetings
+The steering committee reviewed the project status and the risks.,Meetings
+Notes from the one-on-one: discuss workload and leave plans.,Meetings
+Participants voted for the second option after a short discussion.,Meetings
+The meeting ended with a summary of the next steps.,Meetings
+"Mix flour, butter and sugar, then bake the cookies for twelve minutes.",Personal
+We hiked to the waterfall and had lunch by the river.,Personal
+"Packing list: raincoat, power bank, sunscreen and a good book.",Personal
+Mom's birthday dinner is on Saturday at the Italian place.,Personal
+"The new novel starts slowly, but the ending is wonderful.",Personal
+Repaint the bedroom in light grey before the guests arrive.,Personal
+Learned two new chords on the guitar and played for an hour.,Personal
+Feed the cat twice a day and change the water every morning.,Personal
+Booked a homestay in the hills for the long weekend.,Personal
+Today I felt calm after a long walk on the beach.,Personal
+The sourdough starter doubled in five hours.,Personal
+Plan the school holidays with the children and their cousins.,Personal
+Watched an old film with friends and made popcorn.,Personal
+Water the houseplants every Sunday and turn them towards the light.,Personal
+The museum is free on the first Sunday of the month.,Personal
+Morning yoga and an early night made the week easier.,Personal
+Fix the leaking kitchen tap and buy a new washer.,Personal
+We visited the old fort and took photos at sunset.,Personal
+"Wish list: cycling gloves, a tent and a camping stove.",Personal
+Grandfather told stories about his village and the monsoon.,Personal

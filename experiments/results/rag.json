@@ -1,0 +1,90 @@
+{
+  "name": "rag",
+  "at": "2026-12-25T08:01:22+00:00",
+  "params": {
+    "mode": "extractive (no LLM)",
+    "embedding": "bge-small-en-v1.5-384",
+    "queries": 86,
+    "dataset_version": "50a492271a36"
+  },
+  "metrics": {
+    "answered_when_possible": 0.971,
+    "answer_correct": 0.843,
+    "citation_correct": 0.865,
+    "citation_recall": 0.886,
+    "faithfulness": 0.995,
+    "answer_relevance": 0.699,
+    "refused_correctly": 0.562,
+    "latency_p50_ms": 732,
+    "latency_p95_ms": 892,
+    "cost_per_query_usd": 0.0
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132",
+    "cpu_threads": 2,
+    "gpu": null
+  },
+  "citation_checker": {
+    "supported_accepted": 0.979,
+    "unsupported_rejected": 1.0,
+    "pairs": 280
+  },
+  "failures": [
+    {
+      "query": "Why did we not start with many small services?",
+      "expected": "team of three",
+      "answer": "I couldn't find enough information about that in your knowledge base."
+    },
+    {
+      "query": "How did we make the container image smaller?",
+      "expected": "Multi-stage builds",
+      "answer": "I couldn't find enough information about that in your knowledge base."
+    },
+    {
+      "query": "What should the bot do when evidence is weak?",
+      "expected": "does not know",
+      "answer": "A blocking call inside a coroutine stops the whole event loop. [1]\n\nasyncio.gather cancels nothing by default when one task fails; TaskGroup does. [1]\n\nKeep a reference to every background task, because the loop only holds weak references and the garbage collector may remove a running task. [1]\n\nA model overfits when training loss keeps falling while validation loss rises. [2]\n\nRemedies include mo"
+    },
+    {
+      "query": "Signs that a network memorised its training set",
+      "expected": "validation loss rises",
+      "answer": "Zero trust removes the idea of a trusted internal network. [1]\n\nEvery request is authenticated, authorised and encrypted, wherever it comes from. [1]\n\nStart with identity: single sign-on with multi-factor authentication for all staff. [1]"
+    },
+    {
+      "query": "Which score should I use when classes are unbalanced?",
+      "expected": "F1",
+      "answer": "Accuracy misleads on imbalanced data. [1]\n\nMacro averaging gives each class equal weight. [1]\n\nFor ranking problems use mean reciprocal rank and recall at k. Calibrated probabilities matter when a threshold drives a decision, and a reliability plot shows how well calibrated a model is. [1]"
+    },
+    {
+      "query": "First steps after someone clicks a fake login email",
+      "expected": "Reset the password",
+      "answer": "aarav.mehta@example.com [1]"
+    },
+    {
+      "query": "Who are our first target customers?",
+      "expected": "two to five employees",
+      "answer": "We start with founder-led sales in two cities before hiring. [1]\n\nDistributors who already visit the shops earn a referral fee of 300 rupees per activated store. [1]\n\nSuccess for the first quarter means 150 paying stores and a customer acquisition cost below 900 rupees. [1]\n\nThe budget is approved for the first phase. [2]\n\nThey rejected a mobile app for now. [2]"
+    },
+    {
+      "query": "How much money are we raising?",
+      "expected": "2 crore",
+      "answer": "The September cloud bill was 412 dollars, up from 287 dollars in August. [1]\n\nEC2 made up 190 dollars, RDS 121 dollars and data transfer 64 dollars. [1]\n\nMoving the workers to spot instances would save about 70 dollars a month. [1]\n\nDistributors who already visit the shops earn a referral fee of 300 rupees per activated store. [2]\n\nSuccess for the first quarter means 150 paying stores and a custom"
+    },
+    {
+      "query": "What made the cloud bill go up?",
+      "expected": "staging database",
+      "answer": "The September cloud bill was 412 dollars, up from 287 dollars in August. [1]\n\nEC2 made up 190 dollars, RDS 121 dollars and data transfer 64 dollars. [1]\n\nMoving the workers to spot instances would save about 70 dollars a month. [1]"
+    },
+    {
+      "query": "What slowed down sprint 3?",
+      "expected": "Code reviews",
+      "answer": "The sprint delivered 21 of 26 story points. [1]\n\nWe decided to limit work in progress to two items per person. [1]\n\nRahul will add a staging environment before sprint 4. [1]"
+    },
+    {
+      "query": "How much did he speed up the reports?",
+      "expected": "40%",
+      "answer": "EC2 made up 190 dollars, RDS 121 dollars and data transfer 64 dollars. [1]\n\nAn idle staging database ran the whole month and cost 58 dollars. [1]\n\nMoving the workers to spot instances would save about 70 dollars a month. [1]"
+    }
+  ]
+}

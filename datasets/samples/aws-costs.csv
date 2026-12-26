@@ -1,0 +1,7 @@
+month,service,cost_usd
+August,EC2,151
+August,RDS,88
+August,Transfer,48
+September,EC2,190
+September,RDS,121
+September,Transfer,64

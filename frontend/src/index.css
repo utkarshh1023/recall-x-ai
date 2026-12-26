@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/hanken-grotesk";
+
+@theme {
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Hanken Grotesk Variable", sans-serif;
+  --color-night: #0d1526;     /* page */
+  --color-panel: #172033;     /* charcoal-navy surface */
+  --color-raised: #212c42;    /* controls, hover */
+  --color-line: #2f3c56;
+  --color-ink: #edf1f8;
+  --color-soft: #a9b6cc;
+  --color-action: #8ab8ff;    /* buttons, links, focus */
+  --color-marker: #ffd166;    /* evidence only: citations and matched text */
+  --color-bad: #ff8f8f;
+  --color-good: #6fd6a8;
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply bg-night text-ink font-sans antialiased; line-height: 1.55; }
+  /* A desk lamp from the upper right: the light the paper sheets sit in. */
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(58rem 40rem at 82% -12%, #2f5aa85c, transparent 70%), radial-gradient(46rem 34rem at -8% 108%, #4a3a8c40, transparent 70%);
+  }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight; line-height: 1.15; text-wrap: balance; }
+  button, [role="button"], select { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-action); outline-offset: 2px; }
+  ::selection { background: #ffd16655; }
+}
+
+@layer components {
+  .glass { background: linear-gradient(160deg, #21304ecc, #172033d9 55%); border: 1px solid #ffffff14; box-shadow: inset 0 1px 0 #ffffff12, 0 18px 40px -24px #000c; backdrop-filter: blur(14px); }
+  .btn-primary { background: linear-gradient(180deg, #a9cbff, #7eaefc); box-shadow: inset 0 1px 0 #ffffff80, 0 8px 22px -10px #6aa3ffa6; }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #bcd6ff, #93bbff); }
+  .paper { background: linear-gradient(175deg, #f4f6fb, #e4e9f3); color: #1c2740; border-radius: 5px; box-shadow: 0 1px 0 #fff inset, 0 22px 36px -20px #000d, 0 2px 6px #0006; }
+  .paper .marked { background: linear-gradient(transparent 8%, #ffd166 8%, #ffd166 92%, transparent 92%); color: #1c2740; }
+  .paper-faint { color: #55627c; }
+  .field { @apply w-full rounded-lg border border-white/10 bg-night/55 px-3 py-2 text-ink placeholder:text-soft/70; }
+  .field:focus { @apply border-action outline-none; }
+  .marked { background: linear-gradient(transparent 12%, #ffd16633 12%, #ffd16633 88%, transparent 88%); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .prose-answer > * + * { margin-top: .75rem; }
+  .prose-answer ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-answer ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-answer li + li { margin-top: .3rem; }
+  .prose-answer code { @apply rounded bg-raised px-1 text-[.9em]; }
+  .prose-answer pre { @apply overflow-x-auto rounded-lg bg-night p-3; }
+  .prose-answer table { display: block; overflow-x: auto; }
+  .prose-answer th, .prose-answer td { @apply border border-line px-2 py-1 text-left; }
+}
+
+.react-flow { --xy-background-color: transparent; }
+.react-flow__attribution { display: none; }
+.react-flow__controls-button { background: var(--color-raised) !important; border-color: var(--color-line) !important; fill: var(--color-ink) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

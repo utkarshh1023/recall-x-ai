@@ -1,0 +1,233 @@
+{
+  "name": "retrieval",
+  "at": "2026-12-25T07:59:03+00:00",
+  "params": {
+    "documents": 34,
+    "queries": 70,
+    "unanswerable": 16,
+    "candidates": 30,
+    "dataset_version": "50a492271a36"
+  },
+  "metrics": {
+    "bge-small-en-v1.5-384 semantic": {
+      "recall@1": 0.779,
+      "precision@1": 0.786,
+      "recall@3": 0.943,
+      "precision@3": 0.324,
+      "recall@5": 0.971,
+      "precision@5": 0.2,
+      "mrr": 0.867,
+      "latency_p50_ms": 28.1,
+      "latency_p95_ms": 40.5
+    },
+    "keyword": {
+      "recall@1": 0.729,
+      "precision@1": 0.743,
+      "recall@3": 0.886,
+      "precision@3": 0.305,
+      "recall@5": 0.914,
+      "precision@5": 0.189,
+      "mrr": 0.824,
+      "latency_p50_ms": 29.6,
+      "latency_p95_ms": 37.3
+    },
+    "bge-small-en-v1.5-384 hybrid": {
+      "recall@1": 0.814,
+      "precision@1": 0.829,
+      "recall@3": 0.957,
+      "precision@3": 0.329,
+      "recall@5": 1.0,
+      "precision@5": 0.206,
+      "mrr": 0.9,
+      "latency_p50_ms": 32.6,
+      "latency_p95_ms": 36.6
+    },
+    "bge-small-en-v1.5-384 hybrid+rerank": {
+      "recall@1": 0.871,
+      "precision@1": 0.886,
+      "recall@3": 0.971,
+      "precision@3": 0.333,
+      "recall@5": 0.986,
+      "precision@5": 0.203,
+      "mrr": 0.927,
+      "latency_p50_ms": 657.4,
+      "latency_p95_ms": 874.4
+    },
+    "all-MiniLM-L6-v2-384 semantic": {
+      "recall@1": 0.886,
+      "precision@1": 0.9,
+      "recall@3": 0.957,
+      "precision@3": 0.329,
+      "recall@5": 0.986,
+      "precision@5": 0.203,
+      "mrr": 0.933,
+      "latency_p50_ms": 17.4,
+      "latency_p95_ms": 18.9
+    },
+    "all-MiniLM-L6-v2-384 hybrid": {
+      "recall@1": 0.886,
+      "precision@1": 0.9,
+      "recall@3": 0.971,
+      "precision@3": 0.333,
+      "recall@5": 0.986,
+      "precision@5": 0.203,
+      "mrr": 0.937,
+      "latency_p50_ms": 18.2,
+      "latency_p95_ms": 20.8
+    },
+    "all-MiniLM-L6-v2-384 hybrid+rerank": {
+      "recall@1": 0.871,
+      "precision@1": 0.886,
+      "recall@3": 0.971,
+      "precision@3": 0.333,
+      "recall@5": 1.0,
+      "precision@5": 0.206,
+      "mrr": 0.927,
+      "latency_p50_ms": 641.3,
+      "latency_p95_ms": 849.6
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132",
+    "cpu_threads": 2,
+    "gpu": null
+  },
+  "confidence_intervals": {
+    "bge-small-en-v1.5-384 semantic": {
+      "mrr_95ci": [
+        0.801,
+        0.924
+      ]
+    },
+    "keyword": {
+      "mrr_95ci": [
+        0.746,
+        0.893
+      ]
+    },
+    "bge-small-en-v1.5-384 hybrid": {
+      "mrr_95ci": [
+        0.844,
+        0.949
+      ]
+    },
+    "bge-small-en-v1.5-384 hybrid+rerank": {
+      "mrr_95ci": [
+        0.875,
+        0.971
+      ]
+    },
+    "all-MiniLM-L6-v2-384 semantic": {
+      "mrr_95ci": [
+        0.881,
+        0.977
+      ]
+    },
+    "all-MiniLM-L6-v2-384 hybrid": {
+      "mrr_95ci": [
+        0.889,
+        0.979
+      ]
+    },
+    "all-MiniLM-L6-v2-384 hybrid+rerank": {
+      "mrr_95ci": [
+        0.876,
+        0.972
+      ]
+    }
+  },
+  "abstention": {
+    "best_on_all": -7.81,
+    "cv_accuracy": 0.826,
+    "in_use": -4.0,
+    "answerable_kept": 0.686,
+    "unanswerable_refused": 0.875,
+    "wrongly_answered": [
+      "What is the refund policy of FreshCart?",
+      "What is Aarav's expected salary?"
+    ],
+    "wrongly_refused": [
+      "Why did we not start with many small services?",
+      "When is Redux justified?",
+      "How did we make the container image smaller?",
+      "How big should text pieces be for retrieval?",
+      "What should the bot do when evidence is weak?",
+      "Signs that a network memorised its training set",
+      "How often should service credentials change?",
+      "How do we stop an intruder moving between machines?",
+      "How fast must we be back online after an attack?",
+      "Who are our first target customers?",
+      "How much money are we raising?",
+      "How should I write bullets on my CV?",
+      "Should I state my expected pay first?",
+      "How big should my rainy day savings be?",
+      "What did Meridian say no to?",
+      "What are his skills?",
+      "Where did he study?",
+      "Tell me about his work experience",
+      "What is the candidate's email address?",
+      "Which databases does he know?",
+      "Did he win anything at a hackathon?",
+      "How much did he speed up the reports?"
+    ]
+  },
+  "top1_errors": [
+    {
+      "query": "What should the bot do when evidence is weak?",
+      "expected": [
+        "rag-design"
+      ],
+      "top": "python-async"
+    },
+    {
+      "query": "Signs that a network memorised its training set",
+      "expected": [
+        "overfit"
+      ],
+      "top": "zero-trust"
+    },
+    {
+      "query": "Who are our first target customers?",
+      "expected": [
+        "market"
+      ],
+      "top": "gtm"
+    },
+    {
+      "query": "How much money are we raising?",
+      "expected": [
+        "pitch"
+      ],
+      "top": "aws-bill"
+    },
+    {
+      "query": "How big should my rainy day savings be?",
+      "expected": [
+        "budget"
+      ],
+      "top": "aws-bill"
+    },
+    {
+      "query": "What are his skills?",
+      "expected": [
+        "cv"
+      ],
+      "top": "resume"
+    },
+    {
+      "query": "What is the candidate's email address?",
+      "expected": [
+        "cv"
+      ],
+      "top": "phishing"
+    },
+    {
+      "query": "How much did he speed up the reports?",
+      "expected": [
+        "cv"
+      ],
+      "top": "aws-bill"
+    }
+  ]
+}

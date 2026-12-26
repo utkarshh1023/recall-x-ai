@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+frontend/dist/
+/data/
+/models/
+/backups/
+experiments/mlruns/
+*.db
+.DS_Store
+.tools/
+setup.log
+# Personal interview and résumé notes, kept local
+/docs/career/

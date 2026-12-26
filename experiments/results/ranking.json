@@ -1,0 +1,84 @@
+{
+  "name": "ranking",
+  "at": "2026-12-25T07:55:44+00:00",
+  "params": {
+    "embedding": "bge-small-en-v1.5-384",
+    "queries": 86,
+    "dataset_version": "50a492271a36"
+  },
+  "metrics": {
+    "cross_encoder": {
+      "recall@1": 0.871,
+      "precision@1": 0.886,
+      "recall@3": 0.971,
+      "precision@3": 0.333,
+      "recall@5": 0.986,
+      "precision@5": 0.203,
+      "mrr": 0.927
+    },
+    "hybrid_fusion": {
+      "recall@1": 0.814,
+      "precision@1": 0.829,
+      "recall@3": 0.957,
+      "precision@3": 0.329,
+      "recall@5": 1.0,
+      "precision@5": 0.206,
+      "mrr": 0.9
+    },
+    "learned_cv": {
+      "recall@1": 0.814,
+      "precision@1": 0.829,
+      "recall@3": 0.957,
+      "precision@3": 0.329,
+      "recall@5": 1.0,
+      "precision@5": 0.206,
+      "mrr": 0.9
+    },
+    "gate_cv": {
+      "answered": 0.871,
+      "answered_with_warning": 0.071,
+      "wrongly_refused": 0.057,
+      "unanswerable_refused": 0.688,
+      "unanswerable_answered_without_warning": 0.25
+    },
+    "gate_cv_1_document": {
+      "answered": 0.814,
+      "answered_with_warning": 0.057,
+      "wrongly_refused": 0.129,
+      "unanswerable_refused": 0.986,
+      "unanswerable_answered_without_warning": 0.014
+    },
+    "gate_cv_4_documents": {
+      "answered": 0.814,
+      "answered_with_warning": 0.071,
+      "wrongly_refused": 0.114,
+      "unanswerable_refused": 0.977,
+      "unanswerable_answered_without_warning": 0.012
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132",
+    "cpu_threads": 2,
+    "gpu": null
+  },
+  "ranker_weights": {
+    "dense": 0.0,
+    "keyword": 0.0,
+    "fused": 0.0,
+    "rerank": 1.0
+  },
+  "missed": [
+    "Why did we not start with many small services?",
+    "Where did he study?",
+    "Tell me about his work experience",
+    "What is the candidate's email address?"
+  ],
+  "wrongly_answered": [
+    "What is the wifi password at the office?",
+    "How does CRISPR gene editing work?",
+    "What is the refund policy of FreshCart?",
+    "How much did the Goa trip cost?",
+    "What is Aarav's expected salary?"
+  ]
+}

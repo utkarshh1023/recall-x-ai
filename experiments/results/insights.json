@@ -1,0 +1,203 @@
+{
+  "name": "insights",
+  "at": "2026-12-25T08:02:02+00:00",
+  "params": {
+    "embedding": "bge-small-en-v1.5-384",
+    "dataset_version": "faec2a7b6258"
+  },
+  "metrics": {
+    "duplicates": {
+      "threshold": 0.92,
+      "precision": 0.909,
+      "recall": 1.0
+    },
+    "inconsistencies": {
+      "expected": 3,
+      "found": 3,
+      "precision": 1.0,
+      "recall": 1
+    },
+    "topics": {
+      "clusters": 15,
+      "v_measure": 0.747,
+      "adjusted_rand": 0.395,
+      "hdbscan_noise_share": 0.529,
+      "hdbscan_v_measure": 0.447
+    },
+    "recommendations": {
+      "precision@3": 0.471,
+      "random_baseline": 0.105
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.16.0+cu132",
+    "cpu_threads": 2,
+    "gpu": null
+  },
+  "duplicate_sweep": {
+    "0.85": {
+      "precision": 0.769,
+      "recall": 1.0
+    },
+    "0.88": {
+      "precision": 0.909,
+      "recall": 1.0
+    },
+    "0.9": {
+      "precision": 0.909,
+      "recall": 1.0
+    },
+    "0.92": {
+      "precision": 0.909,
+      "recall": 1.0
+    },
+    "0.94": {
+      "precision": 0.9,
+      "recall": 0.9
+    },
+    "0.95": {
+      "precision": 0.889,
+      "recall": 0.8
+    },
+    "0.96": {
+      "precision": 0.889,
+      "recall": 0.8
+    },
+    "0.98": {
+      "precision": 0.8,
+      "recall": 0.4
+    }
+  },
+  "duplicate_false_positives": [
+    [
+      "pricing-v1",
+      "pricing-v2"
+    ]
+  ],
+  "inconsistencies": [
+    [
+      "The Starter plan costs 499 rupees per month and includes one store.",
+      "The Starter plan costs 599 rupees per month and includes one store."
+    ],
+    [
+      "The Growth plan costs 1,499 rupees per month and includes five stores.",
+      "The Growth plan costs 1,799 rupees per month and includes five stores."
+    ],
+    [
+      "Annual billing gives a discount of 15 percent.",
+      "Annual billing gives a discount of 20 percent."
+    ]
+  ],
+  "topics": [
+    {
+      "label": "bus, model, training",
+      "documents": [
+        "How transformers work",
+        "Fine-tuning with LoRA",
+        "RAG system design decisions",
+        "Overfitting and regularization",
+        "Aarav Mehta CV"
+      ]
+    },
+    {
+      "label": "rupees, percent, plan costs",
+      "documents": [
+        "FreshCart pricing plan draft",
+        "FreshCart pricing plan final",
+        "Quick-commerce market research",
+        "Go-to-market strategy for FreshCart"
+      ]
+    },
+    {
+      "label": "state, server, index",
+      "documents": [
+        "React state management notes",
+        "PostgreSQL indexing cheat sheet",
+        "Web application vulnerabilities summary"
+      ]
+    },
+    {
+      "label": "asks, mean, calibrated",
+      "documents": [
+        "Classification metrics explained",
+        "Resume advice for ML engineers",
+        "Salary negotiation notes"
+      ]
+    },
+    {
+      "label": "objective, phishing, backup",
+      "documents": [
+        "Phishing response playbook",
+        "Zero trust network notes",
+        "Ransomware resilience and backups"
+      ]
+    },
+    {
+      "label": "market, savings, pay",
+      "documents": [
+        "Investor pitch feedback",
+        "Monthly budget rules",
+        "Index fund basics"
+      ]
+    },
+    {
+      "label": "spring, runs, slice",
+      "documents": [
+        "Spring Boot order service architecture",
+        "Testing Spring Boot applications"
+      ]
+    },
+    {
+      "label": "task, sprint, blocking",
+      "documents": [
+        "Python asyncio pitfalls",
+        "Project Atlas sprint 3 retrospective"
+      ]
+    },
+    {
+      "label": "aloud, week, days",
+      "documents": [
+        "System design interview plan",
+        "Learning system with spaced repetition"
+      ]
+    },
+    {
+      "label": "team, agreed, anil",
+      "documents": [
+        "Project Atlas kickoff meeting",
+        "Client call with Meridian Foods"
+      ]
+    },
+    {
+      "label": "code, alpine, user dockerignore",
+      "documents": [
+        "Docker image size reduction"
+      ]
+    },
+    {
+      "label": "dollars, month, staging database",
+      "documents": [
+        "AWS cost review for September"
+      ]
+    },
+    {
+      "label": "ahead, visit fushimi, stay days",
+      "documents": [
+        "Japan trip plan"
+      ]
+    },
+    {
+      "label": "dal, rice, water dosa",
+      "documents": [
+        "Grandmother's dosa batter"
+      ]
+    },
+    {
+      "label": "tomatoes, aphids, water early",
+      "documents": [
+        "Balcony garden log"
+      ]
+    }
+  ]
+}

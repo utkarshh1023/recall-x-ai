@@ -1,0 +1,5 @@
+-r requirements.in
+pytest
+ruff
+reportlab
+mlflow-skinny

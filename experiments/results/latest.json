@@ -1,0 +1,256 @@
+{
+  "at": "2026-12-25T07:59:03+00:00",
+  "retrieval": {
+    "params": {
+      "documents": 34,
+      "queries": 70,
+      "unanswerable": 16,
+      "candidates": 30,
+      "dataset_version": "50a492271a36"
+    },
+    "metrics": {
+      "bge-small-en-v1.5-384 semantic": {
+        "recall@1": 0.779,
+        "precision@1": 0.786,
+        "recall@3": 0.943,
+        "precision@3": 0.324,
+        "recall@5": 0.971,
+        "precision@5": 0.2,
+        "mrr": 0.867,
+        "latency_p50_ms": 28.1,
+        "latency_p95_ms": 40.5
+      },
+      "keyword": {
+        "recall@1": 0.729,
+        "precision@1": 0.743,
+        "recall@3": 0.886,
+        "precision@3": 0.305,
+        "recall@5": 0.914,
+        "precision@5": 0.189,
+        "mrr": 0.824,
+        "latency_p50_ms": 29.6,
+        "latency_p95_ms": 37.3
+      },
+      "bge-small-en-v1.5-384 hybrid": {
+        "recall@1": 0.814,
+        "precision@1": 0.829,
+        "recall@3": 0.957,
+        "precision@3": 0.329,
+        "recall@5": 1.0,
+        "precision@5": 0.206,
+        "mrr": 0.9,
+        "latency_p50_ms": 32.6,
+        "latency_p95_ms": 36.6
+      },
+      "bge-small-en-v1.5-384 hybrid+rerank": {
+        "recall@1": 0.871,
+        "precision@1": 0.886,
+        "recall@3": 0.971,
+        "precision@3": 0.333,
+        "recall@5": 0.986,
+        "precision@5": 0.203,
+        "mrr": 0.927,
+        "latency_p50_ms": 657.4,
+        "latency_p95_ms": 874.4
+      },
+      "all-MiniLM-L6-v2-384 semantic": {
+        "recall@1": 0.886,
+        "precision@1": 0.9,
+        "recall@3": 0.957,
+        "precision@3": 0.329,
+        "recall@5": 0.986,
+        "precision@5": 0.203,
+        "mrr": 0.933,
+        "latency_p50_ms": 17.4,
+        "latency_p95_ms": 18.9
+      },
+      "all-MiniLM-L6-v2-384 hybrid": {
+        "recall@1": 0.886,
+        "precision@1": 0.9,
+        "recall@3": 0.971,
+        "precision@3": 0.333,
+        "recall@5": 0.986,
+        "precision@5": 0.203,
+        "mrr": 0.937,
+        "latency_p50_ms": 18.2,
+        "latency_p95_ms": 20.8
+      },
+      "all-MiniLM-L6-v2-384 hybrid+rerank": {
+        "recall@1": 0.871,
+        "precision@1": 0.886,
+        "recall@3": 0.971,
+        "precision@3": 0.333,
+        "recall@5": 1.0,
+        "precision@5": 0.206,
+        "mrr": 0.927,
+        "latency_p50_ms": 641.3,
+        "latency_p95_ms": 849.6
+      }
+    },
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.16.0+cu132",
+      "cpu_threads": 2,
+      "gpu": null
+    }
+  },
+  "rag": {
+    "params": {
+      "mode": "extractive (no LLM)",
+      "embedding": "bge-small-en-v1.5-384",
+      "queries": 86,
+      "dataset_version": "50a492271a36"
+    },
+    "metrics": {
+      "answered_when_possible": 0.971,
+      "answer_correct": 0.843,
+      "citation_correct": 0.865,
+      "citation_recall": 0.886,
+      "faithfulness": 0.995,
+      "answer_relevance": 0.699,
+      "refused_correctly": 0.562,
+      "latency_p50_ms": 732,
+      "latency_p95_ms": 892,
+      "cost_per_query_usd": 0.0
+    },
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.16.0+cu132",
+      "cpu_threads": 2,
+      "gpu": null
+    }
+  },
+  "classification": {
+    "params": {
+      "embedding": "bge-small-en-v1.5-384",
+      "train_rows": 160,
+      "test_documents": 34,
+      "dataset_version": "3fec9c63bbd8"
+    },
+    "metrics": {
+      "tfidf_logreg": {
+        "cv_accuracy": 0.394,
+        "cv_macro_f1": 0.395,
+        "test_accuracy": 0.794,
+        "test_macro_f1": 0.804
+      },
+      "embedding_logreg": {
+        "cv_accuracy": 0.912,
+        "cv_macro_f1": 0.911,
+        "test_accuracy": 0.853,
+        "test_macro_f1": 0.844
+      },
+      "embedding_mlp": {
+        "cv_accuracy": 0.887,
+        "cv_macro_f1": 0.887,
+        "test_accuracy": 0.853,
+        "test_macro_f1": 0.844
+      }
+    },
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.16.0+cu132",
+      "cpu_threads": 2,
+      "gpu": null
+    }
+  },
+  "ranking": {
+    "params": {
+      "embedding": "bge-small-en-v1.5-384",
+      "queries": 86,
+      "dataset_version": "50a492271a36"
+    },
+    "metrics": {
+      "cross_encoder": {
+        "recall@1": 0.871,
+        "precision@1": 0.886,
+        "recall@3": 0.971,
+        "precision@3": 0.333,
+        "recall@5": 0.986,
+        "precision@5": 0.203,
+        "mrr": 0.927
+      },
+      "hybrid_fusion": {
+        "recall@1": 0.814,
+        "precision@1": 0.829,
+        "recall@3": 0.957,
+        "precision@3": 0.329,
+        "recall@5": 1.0,
+        "precision@5": 0.206,
+        "mrr": 0.9
+      },
+      "learned_cv": {
+        "recall@1": 0.814,
+        "precision@1": 0.829,
+        "recall@3": 0.957,
+        "precision@3": 0.329,
+        "recall@5": 1.0,
+        "precision@5": 0.206,
+        "mrr": 0.9
+      },
+      "gate_cv": {
+        "answered": 0.871,
+        "answered_with_warning": 0.071,
+        "wrongly_refused": 0.057,
+        "unanswerable_refused": 0.688,
+        "unanswerable_answered_without_warning": 0.25
+      },
+      "gate_cv_1_document": {
+        "answered": 0.814,
+        "answered_with_warning": 0.057,
+        "wrongly_refused": 0.129,
+        "unanswerable_refused": 0.986,
+        "unanswerable_answered_without_warning": 0.014
+      },
+      "gate_cv_4_documents": {
+        "answered": 0.814,
+        "answered_with_warning": 0.071,
+        "wrongly_refused": 0.114,
+        "unanswerable_refused": 0.977,
+        "unanswerable_answered_without_warning": 0.012
+      }
+    },
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.16.0+cu132",
+      "cpu_threads": 2,
+      "gpu": null
+    }
+  },
+  "insights": {
+    "params": {
+      "embedding": "bge-small-en-v1.5-384",
+      "dataset_version": "faec2a7b6258"
+    },
+    "metrics": {
+      "duplicates": {
+        "threshold": 0.92,
+        "precision": 0.909,
+        "recall": 1.0
+      },
+      "inconsistencies": {
+        "expected": 3,
+        "found": 3,
+        "precision": 1.0,
+        "recall": 1
+      },
+      "topics": {
+        "clusters": 15,
+        "v_measure": 0.747,
+        "adjusted_rand": 0.395,
+        "hdbscan_noise_share": 0.529,
+        "hdbscan_v_measure": 0.447
+      },
+      "recommendations": {
+        "precision@3": 0.471,
+        "random_baseline": 0.105
+      }
+    },
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.16.0+cu132",
+      "cpu_threads": 2,
+      "gpu": null
+    }
+  }
+}

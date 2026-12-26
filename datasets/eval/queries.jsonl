@@ -1,0 +1,86 @@
+{"id": "q01", "query": "What was the Spring Boot architecture I researched?", "relevant": ["spring-arch"], "answer_contains": "Spring Data JPA"}
+{"id": "q02", "query": "How does the order service tell billing about new orders?", "relevant": ["spring-arch"], "answer_contains": "Kafka"}
+{"id": "q03", "query": "How many database connections does the order service pool allow?", "relevant": ["spring-arch"], "answer_contains": "20"}
+{"id": "q04", "query": "Why did we not start with many small services?", "relevant": ["spring-arch"], "answer_contains": "team of three"}
+{"id": "q05", "query": "How do I test repositories against a real database?", "relevant": ["spring-testing"], "answer_contains": "Testcontainers"}
+{"id": "q06", "query": "How long does our whole test suite run in CI?", "relevant": ["spring-testing"], "answer_contains": "four minutes"}
+{"id": "q07", "query": "Where should data fetched from the server live in a React app?", "relevant": ["react-state"], "answer_contains": "TanStack Query"}
+{"id": "q08", "query": "When is Redux justified?", "relevant": ["react-state"], "answer_contains": "same client state"}
+{"id": "q09", "query": "Does an index on user_id and created_at help a query that filters only by date?", "relevant": ["postgres-index"], "answer_contains": "not on created_at alone"}
+{"id": "q10", "query": "Which index type for JSONB?", "relevant": ["postgres-index"], "answer_contains": "GIN"}
+{"id": "q11", "query": "How did we make the container image smaller?", "relevant": ["docker-notes"], "answer_contains": "Multi-stage builds"}
+{"id": "q12", "query": "Why not use Alpine for Python?", "relevant": ["docker-notes"], "answer_contains": "musl"}
+{"id": "q13", "query": "What happens if I call blocking code in a coroutine?", "relevant": ["python-async"], "answer_contains": "event loop"}
+{"id": "q14", "query": "Why can a running background task disappear?", "relevant": ["python-async"], "answer_contains": "weak references"}
+{"id": "q15", "query": "Why are attention scores scaled?", "relevant": ["transformer-notes"], "answer_contains": "square root of the key dimension"}
+{"id": "q16", "query": "Why are long inputs costly for language models?", "relevant": ["transformer-notes"], "answer_contains": "square of the sequence length"}
+{"id": "q17", "query": "What learning rate worked for adapter training?", "relevant": ["lora-notes"], "answer_contains": "2e-4"}
+{"id": "q18", "query": "How can a 7B model be tuned on a small GPU?", "relevant": ["lora-notes"], "answer_contains": "12 GB"}
+{"id": "q19", "query": "Why combine embeddings with keyword search?", "relevant": ["rag-design"], "answer_contains": "exact identifiers"}
+{"id": "q20", "query": "How big should text pieces be for retrieval?", "relevant": ["rag-design"], "answer_contains": "200 words"}
+{"id": "q21", "query": "What should the bot do when evidence is weak?", "relevant": ["rag-design"], "answer_contains": "does not know"}
+{"id": "q22", "query": "Signs that a network memorised its training set", "relevant": ["overfit"], "answer_contains": "validation loss rises"}
+{"id": "q23", "query": "What is data leakage and how do I avoid it?", "relevant": ["overfit"], "answer_contains": "training fold only"}
+{"id": "q24", "query": "Which score should I use when classes are unbalanced?", "relevant": ["eval-metrics"], "answer_contains": "F1"}
+{"id": "q25", "query": "First steps after someone clicks a fake login email", "relevant": ["phishing"], "answer_contains": "Reset the password"}
+{"id": "q26", "query": "Why do hardware keys defeat fake login pages?", "relevant": ["phishing"], "answer_contains": "real domain"}
+{"id": "q27", "query": "How to prevent attackers from changing my SQL?", "relevant": ["owasp"], "answer_contains": "parameterized queries"}
+{"id": "q28", "query": "Which web security problem is found most often?", "relevant": ["owasp"], "answer_contains": "Broken access control"}
+{"id": "q29", "query": "How often should service credentials change?", "relevant": ["zero-trust"], "answer_contains": "90 days"}
+{"id": "q30", "query": "How do we stop an intruder moving between machines?", "relevant": ["zero-trust"], "answer_contains": "Micro-segmentation"}
+{"id": "q31", "query": "What is the 3-2-1 rule?", "relevant": ["backup"], "answer_contains": "three copies"}
+{"id": "q32", "query": "How fast must we be back online after an attack?", "relevant": ["backup"], "answer_contains": "eight hours"}
+{"id": "q33", "query": "How much does the FreshCart Starter plan cost?", "relevant": ["pricing-v2", "pricing-v1"], "answer_contains": "599"}
+{"id": "q34", "query": "What discount do yearly customers get?", "relevant": ["pricing-v2", "pricing-v1"], "answer_contains": "20 percent"}
+{"id": "q35", "query": "What did shop owners say about commissions?", "relevant": ["market"], "answer_contains": "5 percent"}
+{"id": "q36", "query": "Who are our first target customers?", "relevant": ["market"], "answer_contains": "two to five employees"}
+{"id": "q37", "query": "What do distributors earn for bringing in a shop?", "relevant": ["gtm"], "answer_contains": "300 rupees"}
+{"id": "q38", "query": "When do we begin paid ads?", "relevant": ["gtm"], "answer_contains": "70 percent"}
+{"id": "q39", "query": "What did investors criticise?", "relevant": ["pitch"], "answer_contains": "size of the market"}
+{"id": "q40", "query": "How much money are we raising?", "relevant": ["pitch"], "answer_contains": "2 crore"}
+{"id": "q41", "query": "How should I write bullets on my CV?", "relevant": ["resume"], "answer_contains": "result"}
+{"id": "q42", "query": "How do I prepare for architecture interviews?", "relevant": ["interview"], "answer_contains": "clarifying requirements"}
+{"id": "q43", "query": "Should I state my expected pay first?", "relevant": ["negotiation"], "answer_contains": "range first"}
+{"id": "q44", "query": "How big should my rainy day savings be?", "relevant": ["budget"], "answer_contains": "six months"}
+{"id": "q45", "query": "Should I invest while I have card debt?", "relevant": ["budget"], "answer_contains": "Pay off credit card debt"}
+{"id": "q46", "query": "Why do small fund fees matter?", "relevant": ["index-funds"], "answer_contains": "costs compound"}
+{"id": "q47", "query": "What made the cloud bill go up?", "relevant": ["aws-bill"], "answer_contains": "staging database"}
+{"id": "q48", "query": "How much did EC2 cost?", "relevant": ["aws-bill"], "answer_contains": "190 dollars"}
+{"id": "q49", "query": "Who is preparing the database schema for Atlas?", "relevant": ["standup"], "answer_contains": "Rahul"}
+{"id": "q50", "query": "When does Project Atlas launch?", "relevant": ["standup"], "answer_contains": "15 March 2027"}
+{"id": "q51", "query": "What slowed down sprint 3?", "relevant": ["retro"], "answer_contains": "Code reviews"}
+{"id": "q52", "query": "How many warehouses does Meridian have?", "relevant": ["client-call"], "answer_contains": "18"}
+{"id": "q53", "query": "What did Meridian say no to?", "relevant": ["client-call"], "answer_contains": "mobile app"}
+{"id": "q54", "query": "Which rail pass should we buy in Japan?", "relevant": ["japan"], "answer_contains": "regional rail pass"}
+{"id": "q55", "query": "How long do I soak the rice?", "relevant": ["dosa"], "answer_contains": "six hours"}
+{"id": "q56", "query": "How did I get rid of aphids?", "relevant": ["garden"], "answer_contains": "Neem oil"}
+{"id": "q57", "query": "When should I repot the chillies?", "relevant": ["garden"], "answer_contains": "February"}
+{"id": "q58", "query": "How often do I review flashcards?", "relevant": ["habits"], "answer_contains": "one day"}
+{"id": "q59", "query": "What is error-prone about H2 in tests?", "relevant": ["spring-testing"], "answer_contains": "SQL dialect"}
+{"id": "q60", "query": "What belongs in a competition slide?", "relevant": ["pitch"], "answer_contains": "rivals are stronger"}
+{"id": "q61", "query": "What is the capital gains tax rate on property?", "relevant": [], "answer_contains": ""}
+{"id": "q62", "query": "How do I change the oil in my car?", "relevant": [], "answer_contains": ""}
+{"id": "q63", "query": "What is my blood type?", "relevant": [], "answer_contains": ""}
+{"id": "q64", "query": "Who won the 2019 cricket world cup?", "relevant": [], "answer_contains": ""}
+{"id": "q65", "query": "What is the wifi password at the office?", "relevant": [], "answer_contains": ""}
+{"id": "q66", "query": "How does CRISPR gene editing work?", "relevant": [], "answer_contains": ""}
+{"id": "q67", "query": "When is my dentist appointment?", "relevant": [], "answer_contains": ""}
+{"id": "q68", "query": "What is the refund policy of FreshCart?", "relevant": [], "answer_contains": ""}
+{"id": "q69", "query": "Which Kubernetes version do we run?", "relevant": [], "answer_contains": ""}
+{"id": "q70", "query": "What is the best marathon training plan?", "relevant": [], "answer_contains": ""}
+{"id": "q71", "query": "How much did the Goa trip cost?", "relevant": [], "answer_contains": ""}
+{"id": "q72", "query": "What did Priya say about her vacation?", "relevant": [], "answer_contains": ""}
+{"id": "q73", "query": "What are his skills?", "relevant": ["cv"], "answer_contains": "C++"}
+{"id": "q74", "query": "Which projects did Aarav build?", "relevant": ["cv"], "answer_contains": "Bus Tracker"}
+{"id": "q75", "query": "Where did he study?", "relevant": ["cv"], "answer_contains": "Westfield"}
+{"id": "q76", "query": "What is his CGPA?", "relevant": ["cv"], "answer_contains": "8.1"}
+{"id": "q77", "query": "Tell me about his work experience", "relevant": ["cv"], "answer_contains": "BrightLoop"}
+{"id": "q78", "query": "What is the candidate's email address?", "relevant": ["cv"], "answer_contains": "aarav.mehta@example.com"}
+{"id": "q79", "query": "Which databases does he know?", "relevant": ["cv"], "answer_contains": "MySQL"}
+{"id": "q80", "query": "How many LeetCode problems has he solved?", "relevant": ["cv"], "answer_contains": "600"}
+{"id": "q81", "query": "Did he win anything at a hackathon?", "relevant": ["cv"], "answer_contains": "Second place"}
+{"id": "q82", "query": "How much did he speed up the reports?", "relevant": ["cv"], "answer_contains": "40%"}
+{"id": "q83", "query": "What is Aarav's expected salary?", "relevant": [], "answer_contains": ""}
+{"id": "q84", "query": "Is he married?", "relevant": [], "answer_contains": ""}
+{"id": "q85", "query": "What is his passport number?", "relevant": [], "answer_contains": ""}
+{"id": "q86", "query": "Which company does he work for today?", "relevant": [], "answer_contains": ""}

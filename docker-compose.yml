@@ -1,0 +1,85 @@
+name: recallx
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+    args: { TORCH: "${TORCH:-cpu}" }
+  image: recallx-backend
+  env_file: .env
+  environment: &environment
+    DATABASE_URL: postgresql+psycopg://recallx:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/recallx
+    QDRANT_URL: http://qdrant:6333
+    REDIS_URL: redis://redis:6379
+    INLINE_WORKER: "false"
+    # Ollama running on the host is reachable under this name on Windows, macOS and Linux.
+    LLM_BASE_URL: ${LLM_BASE_URL:-http://host.docker.internal:11434}
+  extra_hosts: ["host.docker.internal:host-gateway"]
+  volumes: [uploads:/data, models:/models]
+  networks: [internal, outbound]
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+
+services:
+  web:
+    build: { context: ., dockerfile: frontend/Dockerfile }
+    image: recallx-web
+    environment: { SITE_ADDRESS: "${SITE_ADDRESS:-:80}" }
+    ports: ["${HTTP_PORT:-8080}:80", "${HTTPS_PORT:-8443}:443"]
+    volumes: [caddy:/data]
+    networks: [internal, outbound]
+    depends_on: { api: { condition: service_healthy } }
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "app.cli", "migrate"]
+    restart: "no"
+    depends_on: { postgres: { condition: service_healthy } }
+
+  api:
+    <<: *backend
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      qdrant: { condition: service_started }
+      redis: { condition: service_started }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health', timeout=5)"]
+      interval: 10s
+      timeout: 8s
+      retries: 12
+      start_period: 40s
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.services.worker"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      qdrant: { condition: service_started }
+
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: recallx, POSTGRES_DB: recallx, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [postgres:/var/lib/postgresql/data]
+    networks: [internal]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U recallx"], interval: 5s, timeout: 3s, retries: 20 }
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    environment: { QDRANT__TELEMETRY_DISABLED: "true" }
+    volumes: [qdrant:/qdrant/storage]
+    networks: [internal]
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
+    networks: [internal]
+    restart: unless-stopped
+
+networks:
+  internal: { internal: true }  # databases have no route to or from the outside
+  outbound:
+
+volumes: { postgres: , qdrant: , uploads: , models: , caddy: }
