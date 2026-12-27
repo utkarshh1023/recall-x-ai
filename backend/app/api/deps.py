@@ -40,6 +40,15 @@ def user_llm(db: Session, user: User) -> ChatProvider | None:
         raise HTTPException(503, str(e)) from None
 
 
-def auth_limit(request: Request) -> None:
-    if not ratelimit.allowed(f"auth:{client_ip(request)}", get_settings().auth_rate_limit_per_minute):
+def _attempt(key: str) -> None:
+    if not ratelimit.allowed(key, get_settings().auth_rate_limit_per_minute):
         raise HTTPException(429, "Too many attempts. Wait a minute and try again.", headers={"Retry-After": "60"})
+
+
+def auth_limit(request: Request) -> None:
+    _attempt(f"auth:{client_ip(request)}")
+
+
+def account_limit(email: str) -> None:
+    """Per account as well: an attacker can use many addresses, or invent them where a proxy passes the header on."""
+    _attempt(f"account:{email.lower()}")

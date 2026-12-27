@@ -1,0 +1,14 @@
+# Render Blueprint: dashboard.render.com > New > Blueprint > choose this repository.
+# Needs about 1.7 GB of memory, so the free and starter plans (512 MB) are too small.
+services:
+  - type: web
+    name: recallx
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    numInstances: 1
+    healthCheckPath: /api/health
+    disk: { name: recallx-data, mountPath: /data, sizeGB: 5 }
+    envVars:
+      - { key: SECRET_KEY, generateValue: true }
+      - { key: ALLOW_REGISTRATION, value: "true" }

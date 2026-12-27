@@ -3,7 +3,7 @@ name: recallx
 x-backend: &backend
   build:
     context: .
-    dockerfile: backend/Dockerfile
+    target: backend
     args: { TORCH: "${TORCH:-cpu}" }
   image: recallx-backend
   env_file: .env
@@ -19,10 +19,11 @@ x-backend: &backend
   networks: [internal, outbound]
   restart: unless-stopped
   security_opt: ["no-new-privileges:true"]
+  logging: &logging { driver: json-file, options: { max-size: "10m", max-file: "3" } }  # logs must not fill the disk
 
 services:
   web:
-    build: { context: ., dockerfile: frontend/Dockerfile }
+    build: { context: ., target: web }
     image: recallx-web
     environment: { SITE_ADDRESS: "${SITE_ADDRESS:-:80}" }
     ports: ["${HTTP_PORT:-8080}:80", "${HTTPS_PORT:-8443}:443"]
@@ -30,6 +31,7 @@ services:
     networks: [internal, outbound]
     depends_on: { api: { condition: service_healthy } }
     restart: unless-stopped
+    logging: *logging
 
   migrate:
     <<: *backend
@@ -64,6 +66,7 @@ services:
     networks: [internal]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U recallx"], interval: 5s, timeout: 3s, retries: 20 }
     restart: unless-stopped
+    logging: *logging
 
   qdrant:
     image: qdrant/qdrant:v1.15.5
@@ -71,12 +74,14 @@ services:
     volumes: [qdrant:/qdrant/storage]
     networks: [internal]
     restart: unless-stopped
+    logging: *logging
 
   redis:
     image: redis:7-alpine
     command: ["redis-server", "--save", "", "--maxmemory", "64mb", "--maxmemory-policy", "allkeys-lru"]
     networks: [internal]
     restart: unless-stopped
+    logging: *logging
 
 networks:
   internal: { internal: true }  # databases have no route to or from the outside

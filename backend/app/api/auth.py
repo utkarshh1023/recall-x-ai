@@ -4,7 +4,7 @@ from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response
 from sqlalchemy import delete, select, update
 from sqlalchemy.exc import IntegrityError
 
-from app.api.deps import DB, CurrentUser, auth_limit
+from app.api.deps import DB, CurrentUser, account_limit, auth_limit
 from app.core.config import get_settings
 from app.core.security import (
     DUMMY_HASH,
@@ -37,6 +37,8 @@ def _session(db, response: Response, user: User) -> TokenOut:
 
 @router.post("/register", status_code=201, dependencies=[Depends(auth_limit)])
 def register(body: Register, request: Request, response: Response, db: DB) -> TokenOut:
+    if not get_settings().allow_registration:
+        raise HTTPException(403, "New accounts are closed on this site. Ask its owner for access.")
     user = User(email=body.email.lower(), name=body.name, password_hash=hash_password(body.password))
     db.add(user)
     try:
@@ -51,6 +53,7 @@ def register(body: Register, request: Request, response: Response, db: DB) -> To
 
 @router.post("/login", dependencies=[Depends(auth_limit)])
 def login(body: Login, request: Request, response: Response, db: DB) -> TokenOut:
+    account_limit(body.email)
     user = db.scalar(select(User).where(User.email == body.email.lower()))
     valid = verify_password(body.password, user.password_hash if user else DUMMY_HASH)
     if not user or not valid or not user.is_active:
@@ -98,6 +101,7 @@ def logout(response: Response, db: DB, recallx_refresh: str | None = Cookie(None
 
 @router.post("/password/forgot", status_code=202, dependencies=[Depends(auth_limit)])
 def forgot(body: ResetRequest, request: Request, db: DB) -> dict:
+    account_limit(body.email)
     user = db.scalar(select(User).where(User.email == body.email.lower()))
     if user:
         token = issue_token(db, user.id, "reset", timedelta(minutes=30))

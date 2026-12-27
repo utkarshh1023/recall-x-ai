@@ -1,6 +1,8 @@
 # SITE_ADDRESS=:80 serves plain HTTP for local use. A domain name gets a certificate automatically.
 {$SITE_ADDRESS::80} {
 	encode zstd gzip
+	# Browsers ignore this header on plain HTTP, so it does not affect local use.
+	header Strict-Transport-Security "max-age=31536000"
 	request_body {
 		max_size 520MB
 	}

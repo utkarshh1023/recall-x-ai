@@ -89,7 +89,7 @@ def health() -> dict:
 app.include_router(api)
 
 # Lite mode: the built frontend is served by the API itself, so one process and one port are enough.
-# In Docker, nginx serves these files instead.
+# With Docker Compose, Caddy serves these files instead.
 DIST = ROOT / "frontend" / "dist"
 CSP = ("default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; "
        "base-uri 'none'; form-action 'self'; frame-ancestors 'none'")

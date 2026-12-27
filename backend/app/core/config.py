@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     refresh_token_days: int = 14
     cors_origins: str = "http://localhost:5173"
     public_url: str = "http://localhost:5173"
+    allow_registration: bool = True
 
     # "Lite mode" needs no servers: SQLite file + embedded Qdrant + in-process worker.
     database_url: str = f"sqlite:///{(ROOT / 'data' / 'recallx.db').as_posix()}"

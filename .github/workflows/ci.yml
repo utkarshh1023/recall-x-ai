@@ -49,20 +49,57 @@ jobs:
       - run: npm test
       - run: npm run build
 
-  images:
+  # The same command that a server runs, then a real question, a backup and a restore.
+  server:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    env: { DEPLOY_CURL_OPTIONS: "--insecure" }  # Caddy signs the certificate for "localhost" itself
+    steps:
+      - uses: actions/checkout@v4
+      - run: ./deploy.sh localhost
+      - run: python3 scripts/smoke_test.py https://localhost --insecure
+      - name: Running it again keeps the settings
+        run: |
+          sha256sum .env > /tmp/before
+          ./deploy.sh
+          sha256sum --check /tmp/before
+      - name: Backup and restore
+        run: |
+          api() { curl -ksS -o /tmp/out -w '%{http_code}' -H 'Content-Type: application/json' "$@"; }
+          user='{"email":"keep@example.com","name":"Keep","password":"correct horse battery"}'
+          [ "$(api -d "$user" https://localhost/api/auth/register)" = 201 ]
+          token=$(python3 -c 'import json; print(json.load(open("/tmp/out"))["access_token"])')
+          scripts/backup.sh
+          [ "$(api -H "Authorization: Bearer $token" -d '{"password":"correct horse battery"}' https://localhost/api/account/delete)" = 204 ]
+          [ "$(api -d "$user" https://localhost/api/auth/login)" = 401 ]
+          echo restore | scripts/restore.sh backups/*
+          docker compose up -d --wait --wait-timeout 180
+          [ "$(api -d "$user" https://localhost/api/auth/login)" = 200 ]
+      - if: failure()
+        run: docker compose logs --tail 100
+
+  # The single container that Render and similar hosts run, with 2 GB of memory and a disk that belongs to root.
+  all-in-one:
     runs-on: ubuntu-latest
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
+      - run: docker build -t recallx .
       - run: |
-          cp .env.example .env
-          echo "POSTGRES_PASSWORD=ci$(openssl rand -hex 12)" >> .env
-          echo "SECRET_KEY=$(openssl rand -hex 32)" >> .env
-      - run: docker compose build
-      - name: Smoke test
+          sudo mkdir /srv/recallx-data
+          docker run -d --name recallx --memory 2g --memory-swap 2g -e PORT=10000 -p 10000:10000 -v /srv/recallx-data:/data recallx
+          timeout 120 sh -c 'until curl -fsS http://localhost:10000/api/health; do sleep 2; done'
+      - run: python3 scripts/smoke_test.py http://localhost:10000
+      - name: Data survives a new container
         run: |
-          docker compose up -d --wait --wait-timeout 180
-          curl -fsS http://localhost:8080/api/health
-          curl -fsS http://localhost:8080/ | grep -q root
-      - if: failure()
-        run: docker compose logs --tail 100
+          user='{"email":"keep@example.com","name":"Keep","password":"correct horse battery"}'
+          curl -fsS -o /dev/null -H 'Content-Type: application/json' -d "$user" http://localhost:10000/api/auth/register
+          docker exec recallx sh -c 'grep Uid /proc/1/status; grep VmHWM /proc/1/status'
+          docker exec recallx sh -c 'grep -qE "^Uid:.10001" /proc/1/status'
+          docker rm -f -v recallx
+          docker run -d --name recallx --memory 2g --memory-swap 2g -e PORT=10000 -e ALLOW_REGISTRATION=false -p 10000:10000 -v /srv/recallx-data:/data recallx
+          timeout 120 sh -c 'until curl -fsS http://localhost:10000/api/health; do sleep 2; done'
+          curl -fsS -o /dev/null -H 'Content-Type: application/json' -d "$user" http://localhost:10000/api/auth/login
+          docker image ls recallx
+      - if: always()
+        run: docker logs --tail 60 recallx

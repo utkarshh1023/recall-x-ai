@@ -92,6 +92,19 @@ def test_auth_rate_limit(monkeypatch):
     assert TestClient(app).post("/api/auth/login", json={"email": "a@b.com", "password": "x"}).status_code == 429
 
 
+def test_login_limit_per_account_from_many_addresses(monkeypatch):
+    monkeypatch.setattr(get_settings(), "auth_rate_limit_per_minute", 3)
+    body = {"email": "many-addresses@example.com", "password": "wrong"}
+    codes = [TestClient(app, client=(f"10.9.0.{i}", 1)).post("/api/auth/login", json=body).status_code for i in range(8)]
+    assert codes[0] == 401 and codes[-1] == 429
+
+
+def test_registration_can_be_closed(monkeypatch):
+    monkeypatch.setattr(get_settings(), "allow_registration", False)
+    body = {"email": "late@example.com", "name": "Late", "password": "a long enough password"}
+    assert TestClient(app).post("/api/auth/register", json=body).status_code == 403
+
+
 def test_production_refuses_the_default_secret():
     with pytest.raises(ValueError):
         Settings(environment="production", secret_key="dev-only-secret-change-me-0123456789abcdef")

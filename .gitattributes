@@ -5,3 +5,4 @@
 *.docx binary
 *.png binary
 *.npz binary
+*.sh text eol=lf
