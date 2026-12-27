@@ -49,8 +49,23 @@ put HTTP_PORT 80
 put HTTPS_PORT 443
 echo "Address: https://$site"
 
+# Another web server on this machine would block the start. Our own container may hold the ports: that is an update.
+if [ -z "$($docker compose ps -q --status running web 2>/dev/null)" ]; then
+  for port in 80 443; do
+    for try in 1 2 3; do
+      busy=$(sudo ss -Hltnp "sport = :$port" 2>/dev/null || true)
+      [ -n "$busy" ] || break
+      [ "$try" = 3 ] || sleep 5
+    done
+    [ -z "$busy" ] || stop "port $port is already used by another program (often apache2 or nginx). Stop it, for example with: sudo systemctl disable --now apache2 nginx
+$busy"
+  done
+fi
+
 say "4/5 Building and starting (the first time takes 10 to 20 minutes)"
-$docker compose up -d --build --remove-orphans --wait --wait-timeout 300 || {
+$docker compose build
+up() { $docker compose up -d --remove-orphans --wait --wait-timeout 300; }
+up || { echo "Trying once more"; sleep 10; up; } || {
   $docker compose ps; $docker compose logs --tail 40; stop "a service did not start. The log is above."; }
 $docker image prune -f >/dev/null
 

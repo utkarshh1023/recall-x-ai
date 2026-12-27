@@ -115,6 +115,7 @@ to its own server, and workers scale with the queue (`docker compose up -d --sca
 | Signed out after every reload on a server | the page is open over `http://`. Use the `https://` address |
 | "New accounts are closed on this site" | `ALLOW_REGISTRATION=true`, deploy again, create the account, close it again |
 | The container restarts, or the log says "Killed" | not enough memory: 2 GB for the single container, 4 GB for the server setup |
+| `deploy.sh`: "port 80 is already used" | another web server runs there: `sudo systemctl disable --now apache2 nginx` |
 | Setup stops | read `setup.log` and `.tools/uv.log`, then run setup again; finished downloads are kept |
 | "Storage folder … is already accessed by another instance" | RecallX is already running. Embedded Qdrant allows one process, so stop it before using `app.cli reindex` or `demo` |
 | Model download fails | check the connection to huggingface.co and run `python scripts/download_models.py` again |

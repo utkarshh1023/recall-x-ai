@@ -17,7 +17,7 @@ jobs:
         env: { POSTGRES_PASSWORD: test, POSTGRES_DB: recallx_test }
         ports: ["5432:5432"]
         options: --health-cmd pg_isready --health-interval 5s --health-retries 10
-      qdrant: { image: "qdrant/qdrant:v1.15.5", ports: ["6333:6333"] }
+      qdrant: { image: "qdrant/qdrant:v1.21.0", ports: ["6333:6333"] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -76,7 +76,9 @@ jobs:
           docker compose up -d --wait --wait-timeout 180
           [ "$(api -d "$user" https://localhost/api/auth/login)" = 200 ]
       - if: failure()
-        run: docker compose logs --tail 100
+        run: |
+          sudo ss -tanp | grep -E ':(80|443)\b' | head -20 || true
+          docker compose ps -a; docker compose logs --tail 60
 
   # The single container that Render and similar hosts run, with 2 GB of memory and a disk that belongs to root.
   all-in-one:
