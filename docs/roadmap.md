@@ -65,6 +65,6 @@ Activate the environment in each: `.venv\Scripts\Activate.ps1`. If Windows block
 |---|---|---|---|---|
 | 26 | Agents: tools, limits, approval | `agents/runtime.py` | run every agent and open "What the agent did" | Add a read-only tool |
 | 27 | Attack it: isolation, injection, SSRF | `docs/security.md`, `tests/test_isolation.py` | try to read another account's document | Write one more attack as a test |
-| 28 | Docker and CI | `docker-compose.yml`, `ci.yml` | `docker compose up -d --build`, then push to GitHub (three green jobs) | Fix whatever fails, and write down why |
+| 28 | Docker and CI | `docker-compose.yml`, `ci.yml` | `docker compose up -d --build`, then push to GitHub (all jobs green) | Fix whatever fails, and write down why |
 | 29 | Deploy | `docs/deployment.md` | your domain with HTTPS | Take a backup and restore it |
 | 30 | Tell the story | README and demo | record the 3-minute demo | Update the résumé bullets with numbers **you** measured |

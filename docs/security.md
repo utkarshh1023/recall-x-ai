@@ -5,7 +5,7 @@
 | Reading another user's data | Three layers: `owned()` for every row loaded by id, a mandatory `user_id` filter on every vector search, and a database check on every id an index returns | `test_isolation.py` tries 23 requests with foreign ids, plus every list |
 | Stolen password database | bcrypt, cost 12 | `test_auth.py` |
 | Stolen session | 30-minute access token kept in memory; refresh token in an httpOnly, SameSite=strict cookie, stored hashed, replaced on each use; reuse ends every session | `test_auth.py` |
-| Guessing passwords or accounts | 10 attempts a minute per address; same answer and same work for unknown accounts | `test_auth.py` |
+| Guessing passwords or accounts | 10 attempts a minute per address and per account; same answer and same work for unknown accounts | `test_auth.py` |
 | Malicious uploads | type decided from the bytes, size limits, zip-bomb check, random file names, downloads only as attachments. Files are parsed, never executed | `test_ingestion.py` |
 | URL import reaching internal systems (SSRF) | public addresses only, connection pinned to the checked address, every redirect checked again, ports 80 and 443 only | `test_ingestion.py` |
 | Prompt injection | see below | `test_rag.py`, `test_memory_agents.py` |
@@ -35,9 +35,10 @@ What remains: a poisoned document can still make an answer *wrong*. Citations ar
 
 ## Before you put it on the internet
 
-- [ ] `ENVIRONMENT=production`, a fresh `SECRET_KEY`, and a real domain in `SITE_ADDRESS` (automatic HTTPS)
+- [ ] deploy with `./deploy.sh` or `render.yaml`: both turn on production mode, HTTPS and a fresh `SECRET_KEY`
+- [ ] `ALLOW_REGISTRATION=false` once your own accounts exist
 - [ ] an encrypted disk: files and the database are not encrypted by the application
 - [ ] nightly `scripts/backup.sh`, copied to another place, and one restore rehearsed
 - [ ] SMTP settings, or password reset will not work
 - [ ] `pip-audit` and `npm audit` from time to time
-- [ ] Not included: e-mail verification, two-factor login, malware scanning. Add them before opening sign-up to strangers.
+- [ ] Not included: e-mail verification, two-factor login, malware scanning. Add them before leaving sign-up open to strangers.

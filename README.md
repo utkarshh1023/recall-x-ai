@@ -32,7 +32,10 @@ cp .env.example .env          # then fill in SECRET_KEY and POSTGRES_PASSWORD
 docker compose up -d --build
 ```
 
-Open <http://localhost:8080>. More in [docs/deployment.md](docs/deployment.md).
+Open <http://localhost:8080>.
+
+**Put it online.** On an Ubuntu server with 8 GB of memory, `./deploy.sh` installs everything and prints an HTTPS address, with or without a
+domain. On Render, choose New > Blueprint and pick this repository. Steps: [docs/deployment.md](docs/deployment.md).
 
 **Add a language model.** RecallX works without one by quoting sentences. To get written answers, install
 [Ollama](https://ollama.com), run `ollama pull llama3.2:3b`, then choose Ollama and `llama3.2:3b` under Settings. Hosted models
